@@ -1,0 +1,19 @@
+# Render Blueprint: Render reads this file and creates the service automatically.
+# Dashboard → New → Blueprint → pick this repository → Apply.
+services:
+  - type: web
+    name: travel-assistant-api
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /health
+    autoDeploy: true # every push to GitHub redeploys the site
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: API_KEYS
+        generateValue: true # Render creates a random secret key; find it under Environment
+      - key: BASE_CURRENCY
+        value: SAR
+      - key: PRAYER_METHOD
+        value: "4"
