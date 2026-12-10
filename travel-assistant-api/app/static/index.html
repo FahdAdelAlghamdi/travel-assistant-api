@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مساعد المسافر · Travel Assistant</title>
+  <meta name="description" content="Live weather, prayer times and exchange rates for any city, in one request.">
+  <meta name="theme-color" content="#070A12">
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body data-mood="default" data-state="idle">
+  <div class="ambient" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="dots"></div>
+    <div class="grain"></div>
+  </div>
+
+  <header class="nav">
+    <a class="brand" href="/" aria-label="Travel Assistant">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" stroke-width="1"/>
+        <circle cx="20" cy="20" r="13" fill="none" stroke="currentColor" stroke-width=".6" stroke-dasharray="1 2.6"/>
+        <path d="M20 5 L23.2 20 L20 35 L16.8 20 Z" fill="currentColor" opacity=".95"/>
+        <path d="M5 20 L20 17.6 L35 20 L20 22.4 Z" fill="currentColor" opacity=".35"/>
+        <circle cx="20" cy="20" r="1.8" fill="#070A12"/>
+      </svg>
+      <span class="brand-text" data-i18n="brand"></span>
+    </a>
+    <div class="nav-actions">
+      <span class="status" id="status"><i></i><span data-i18n="statusChecking"></span></span>
+      <a class="nav-link" href="/docs" target="_blank" rel="noopener" data-i18n="apiDocs"></a>
+      <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language">
+        <span data-lang="ar">ع</span><span data-lang="en">EN</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="eyebrow"></span></p>
+      <h1 class="hero-title" data-i18n-html="heroTitle"></h1>
+      <p class="hero-sub" data-i18n="heroSub"></p>
+
+      <form class="search" id="searchForm" autocomplete="off" role="search">
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="cityInput" name="city" type="text" minlength="2" maxlength="100" required
+               data-i18n-placeholder="placeholder" aria-label="City">
+        <kbd class="kbd" aria-hidden="true">/</kbd>
+        <label class="currency-select">
+          <span class="sr-only" data-i18n="fromCurrency"></span>
+          <select id="baseSelect" aria-label="Base currency"></select>
+        </label>
+        <button class="search-btn" type="submit">
+          <span data-i18n="explore"></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </form>
+
+      <div class="chips-row">
+        <span class="chips-label" data-i18n="popular"></span>
+        <div class="chips" id="popularChips"></div>
+      </div>
+      <div class="chips-row" id="recentRow" hidden>
+        <span class="chips-label" data-i18n="recent"></span>
+        <div class="chips" id="recentChips"></div>
+      </div>
+    </section>
+
+    <section class="results" id="results" aria-live="polite"></section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <p class="footer-brand"><span data-i18n="brand"></span> · <span data-i18n="footerTag"></span></p>
+      <p class="footer-sources">
+        <span data-i18n="sources_"></span>
+        <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> ·
+        <a href="https://aladhan.com/prayer-times-api" target="_blank" rel="noopener">Aladhan</a> ·
+        <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates by Exchange Rate API</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
